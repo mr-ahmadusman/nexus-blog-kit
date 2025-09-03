@@ -43,45 +43,127 @@ const Index = () => {
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="relative py-20 lg:py-32 overflow-hidden">
+      {/* Enhanced Hero Section */}
+      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+        {/* Dynamic Background */}
         <div className="absolute inset-0">
           <img 
             src={heroImage}
             alt="Modern web development blog hero"
-            className="w-full h-full object-cover opacity-20"
+            className="w-full h-full object-cover scale-110 animate-[ken-burns_20s_ease-in-out_infinite]"
           />
-          <div className="absolute inset-0 bg-gradient-hero opacity-80"></div>
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/90 via-accent/80 to-primary/90"></div>
+          <div className="absolute inset-0 bg-black/20"></div>
         </div>
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
-          <div className="text-center max-w-4xl mx-auto">
-            <Badge variant="secondary" className="mb-6 animate-bounce-in">
-              🚀 Welcome to the Future of Web Development
-            </Badge>
+
+        {/* Floating Elements */}
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-1/4 left-1/4 w-32 h-32 bg-white/10 rounded-full blur-xl animate-float"></div>
+          <div className="absolute top-3/4 right-1/4 w-24 h-24 bg-accent/20 rounded-full blur-lg animate-float-delayed"></div>
+          <div className="absolute bottom-1/4 left-1/3 w-40 h-40 bg-primary/10 rounded-full blur-2xl animate-float-slow"></div>
+          
+          {/* Code Snippets Floating */}
+          <div className="absolute top-20 right-10 hidden lg:block animate-code-float">
+            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg p-4 font-mono text-sm text-white/80">
+              <span className="text-accent-light">const</span> <span className="text-white">magic</span> = <span className="text-primary-light">'happening'</span>
+            </div>
+          </div>
+          
+          <div className="absolute bottom-32 left-10 hidden lg:block animate-code-float-delayed">
+            <div className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-lg p-4 font-mono text-sm text-white/80">
+              <span className="text-accent-light">function</span> <span className="text-white">createAwesome</span>()<br/>
+              &nbsp;&nbsp;<span className="text-accent-light">return</span> <span className="text-primary-light">'✨'</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Particle Effect */}
+        <div className="absolute inset-0 pointer-events-none">
+          {[...Array(20)].map((_, i) => (
+            <div
+              key={i}
+              className="absolute w-1 h-1 bg-white/30 rounded-full animate-particles"
+              style={{
+                left: `${Math.random() * 100}%`,
+                animationDelay: `${Math.random() * 20}s`,
+                animationDuration: `${15 + Math.random() * 10}s`
+              }}
+            />
+          ))}
+        </div>
+
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center max-w-5xl mx-auto">
+            {/* Animated Badge */}
+            <div className="relative mb-8">
+              <Badge variant="secondary" className="bg-white/10 text-white border-white/20 backdrop-blur-sm animate-pulse-glow">
+                <span className="mr-2">🚀</span>
+                Welcome to the Future of Web Development
+              </Badge>
+            </div>
             
-            <h1 className="font-playfair text-4xl md:text-6xl lg:text-7xl font-bold text-foreground mb-6 animate-fade-in">
-              Crafting 
-              <span className="hero-gradient"> Exceptional</span>
-              <br />
-              Digital Experiences
-            </h1>
+            {/* Main Heading with Staggered Animation */}
+            <div className="relative mb-8">
+              <h1 className="font-playfair text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-4">
+                <span className="inline-block animate-slide-in-left opacity-0" style={{animationDelay: '0.2s', animationFillMode: 'forwards'}}>
+                  Crafting
+                </span>
+                <br />
+                <span className="inline-block animate-slide-in-right opacity-0 bg-gradient-to-r from-white via-accent-light to-white bg-clip-text text-transparent" style={{animationDelay: '0.4s', animationFillMode: 'forwards'}}>
+                  Exceptional
+                </span>
+                <br />
+                <span className="inline-block animate-slide-in-left opacity-0" style={{animationDelay: '0.6s', animationFillMode: 'forwards'}}>
+                  Digital Experiences
+                </span>
+              </h1>
+              
+              {/* Glowing underline */}
+              <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-32 h-1 bg-gradient-to-r from-transparent via-white to-transparent opacity-60 animate-glow"></div>
+            </div>
             
-            <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed animate-fade-in">
-              Discover insights, tutorials, and stories from the world of modern web development. 
-              Join thousands of developers learning cutting-edge technologies.
-            </p>
+            {/* Subtitle with Typewriter Effect */}
+            <div className="mb-10 animate-fade-in opacity-0" style={{animationDelay: '0.8s', animationFillMode: 'forwards'}}>
+              <p className="text-xl md:text-2xl text-white/90 max-w-3xl mx-auto leading-relaxed">
+                Discover insights, tutorials, and stories from the world of modern web development.
+                <br />
+                <span className="text-accent-light font-medium">Join 25,000+ developers learning cutting-edge technologies.</span>
+              </p>
+            </div>
             
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center animate-fade-in">
-              <Button asChild size="lg" className="btn-gradient group">
+            {/* Enhanced CTAs */}
+            <div className="flex flex-col sm:flex-row gap-6 justify-center items-center animate-fade-in opacity-0" style={{animationDelay: '1s', animationFillMode: 'forwards'}}>
+              <Button asChild size="lg" className="relative group bg-white text-primary hover:bg-white/90 transition-all duration-300 hover:scale-105 hover:shadow-2xl px-8 py-4 text-lg font-semibold">
                 <Link to="/blog">
-                  Explore Articles 
-                  <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                  <span className="relative z-10">Explore Articles</span>
+                  <ArrowRight className="ml-3 h-5 w-5 group-hover:translate-x-2 transition-transform duration-300" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-white to-accent-light opacity-0 group-hover:opacity-20 transition-opacity duration-300 rounded-lg"></div>
                 </Link>
               </Button>
-              <Button variant="outline" size="lg" asChild>
+              
+              <Button variant="outline" size="lg" className="border-white/30 text-white hover:bg-white/10 backdrop-blur-sm px-8 py-4 text-lg font-semibold hover:scale-105 transition-all duration-300" asChild>
                 <Link to="/about">Learn More</Link>
               </Button>
             </div>
+
+            {/* Social Proof */}
+            <div className="mt-16 animate-fade-in opacity-0" style={{animationDelay: '1.2s', animationFillMode: 'forwards'}}>
+              <p className="text-white/60 text-sm mb-4">Trusted by developers at</p>
+              <div className="flex flex-wrap justify-center items-center gap-8 opacity-60">
+                <div className="text-white/80 font-semibold">Google</div>
+                <div className="text-white/80 font-semibold">Microsoft</div>
+                <div className="text-white/80 font-semibold">Netflix</div>
+                <div className="text-white/80 font-semibold">Spotify</div>
+                <div className="text-white/80 font-semibold">Airbnb</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Scroll Indicator */}
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+          <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center">
+            <div className="w-1 h-3 bg-white/60 rounded-full mt-2 animate-scroll-indicator"></div>
           </div>
         </div>
       </section>
